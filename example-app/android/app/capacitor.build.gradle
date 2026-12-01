@@ -9,7 +9,6 @@ android {
 
 dependencies {
     implementation project(':capgo-capacitor-home-indicator')
-    implementation project(':capgo-capacitor-updater')
 
 }
 
