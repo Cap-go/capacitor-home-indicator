@@ -140,6 +140,16 @@ bunx cap sync
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-edge-to-edge`](https://github.com/Cap-go/capacitor-edge-to-edge) ([docs](https://capgo.app/docs/plugins/edge-to-edge/)) — Hiding and showing the iOS bottom home indicator (`hide`/`show`/`isHidden`) for fullscreen immersive views. iOS counterpart to `capacitor-navigation-bar`'s Android `hide`/`show`, complementing `capacitor-edge-to-edge`.
+- [`@capgo/capacitor-navigation-bar`](https://github.com/Cap-go/capacitor-navigation-bar) ([docs](https://capgo.app/docs/plugins/navigation-bar/)) — Hide/show the bottom system bar on Android with `capacitor-navigation-bar` and on iOS with `capacitor-home-indicator`.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`hide()`](#hide)
