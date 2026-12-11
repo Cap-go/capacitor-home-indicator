@@ -138,8 +138,6 @@ bun add @capgo/capacitor-home-indicator
 bunx cap sync
 ```
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -149,6 +147,8 @@ bunx cap sync
 - [`@capgo/capacitor-navigation-bar`](https://github.com/Cap-go/capacitor-navigation-bar) ([docs](https://capgo.app/docs/plugins/navigation-bar/)) — Hide/show the bottom system bar on Android with `capacitor-navigation-bar` and on iOS with `capacitor-home-indicator`.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
