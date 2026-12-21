@@ -43,7 +43,9 @@ export interface HomeIndicatorPlugin {
   /**
    * Check whether the home indicator (iOS) or navigation bar (Android) is currently hidden.
    *
-   * Returns the current visibility state on iOS and Android.
+   * On iOS, returns the stored `hide()`/`show()` preference set through the plugin rather than
+   * live observed bar visibility after a user swipe. On Android, returns the current navigation
+   * bar visibility state.
    *
    * @returns Promise that resolves with an object containing the hidden status
    * @throws Error if checking the status fails
