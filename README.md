@@ -1,6 +1,9 @@
-# @capgo/capacitor-home-indicator
+# Capacitor Home Indicator Plugin: Hide and Show the Home Bar
+
+<a id="capgocapacitor-home-indicator"></a>
 
 Hide or show the home indicator bar from your Capacitor app for immersive screens like video, games and kiosks.
+`@capgo/capacitor-home-indicator` runs on **iOS** (home indicator) and **Android** (navigation bar and safe-area CSS variables; see MainActivity setup below). **Web** is not implemented. Use it in **Ionic** and plain **Capacitor** apps.
 
 <a href="https://capgo.app/?ref=plugin_home_indicator"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-home-indicator" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -13,7 +16,7 @@ Hide or show the home indicator bar from your Capacitor app for immersive screen
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_home_indicator) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-home-indicator` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-home-indicator to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_home_indicator) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_home_indicator)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-home-indicator/main/assets/github-social-preview.png" alt="@capgo/capacitor-home-indicator for Capacitor apps" width="300" />
+  <img src="https://raw.githubusercontent.com/Cap-go/capacitor-home-indicator/main/assets/github-social-preview.png" alt="Capacitor Home Indicator plugin hide and show the iOS home bar in Ionic and Capacitor apps" width="300" />
 </p>
 
 ## Built and maintained with AI
@@ -30,15 +33,13 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Key features
 
-- **Hide**: `hide()` hides the home indicator.
-- **Show**: `show()` brings it back.
-- **State**: `isHidden()` reports the current state.
-- **iOS**: uses the view controller's auto-hidden home indicator preference.
-- **Platforms**: iOS and Android. Android needs a small `MainActivity` change described below.
+- **Hide**: `hide()` hides the iOS home indicator (`prefersHomeIndicatorAutoHidden`) and Android navigation bars (`WindowInsets`).
+- **Show**: `show()` restores the home indicator on iOS and navigation bars on Android.
+- **State**: `isHidden()` returns whether the indicator or navigation bar is hidden (iOS and Android).
+- **Android layout**: injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
+- **Platforms**: iOS and Android native implementations; web calls `unimplemented`. Android immersive fullscreen also needs the `MainActivity` and `styles.xml` changes below.
 
-hide and show home button indicator in Capacitor app
-
-# Android
+## Android
 
 To be able to hide the home indicator on Android, you need to
 update your `MainActivity.java` file to add the following code:
@@ -90,9 +91,13 @@ And the update styles.xml to add the following code:
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/home-indicator/
+Read the full [Capacitor Home Indicator plugin documentation](https://capgo.app/docs/plugins/home-indicator/) and [getting started guide](https://capgo.app/docs/plugins/home-indicator/getting-started/) on the Capgo docs.
 
-## Compatibility
+## Capacitor version compatibility
+
+<a id="compatibility"></a>
+
+On Capacitor 8? See [Migrating from v8 to v9](#migrating-from-v8-to-v9).
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -104,20 +109,9 @@ The most complete doc is available here: https://capgo.app/docs/plugins/home-ind
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+## Install the Capacitor Home Indicator plugin
 
-v9 of `@capgo/capacitor-home-indicator` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-home-indicator@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Install
+<a id="install"></a>
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -138,6 +132,21 @@ bun add @capgo/capacitor-home-indicator
 bunx cap sync
 ```
 
+## Migrating from v8 to v9
+
+<a id="migrating-from-v8-to-v9"></a>
+
+v9 of `@capgo/capacitor-home-indicator` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-home-indicator@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -148,7 +157,9 @@ bunx cap sync
 
 <!-- capgo-related-plugins:end -->
 
-## API
+## Capacitor Home Indicator plugin API
+
+<a id="api"></a>
 
 <docgen-index>
 
