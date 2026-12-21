@@ -33,7 +33,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 ## Key features
 
-- **Hide**: `hide()` hides the iOS home indicator (`prefersHomeIndicatorAutoHidden`) and Android navigation bars (`WindowInsets`).
+- **Hide**: `hide()` hides the iOS home indicator (`prefersHomeIndicatorAutoHidden`) and Android navigation bars (`WindowInsetsController` on Android 11+ / API 30+, or `SYSTEM_UI_FLAG_HIDE_NAVIGATION` on API 26 to 29 where user interaction can restore the bar).
 - **Show**: `show()` restores the home indicator on iOS and navigation bars on Android.
 - **State**: `isHidden()` returns whether the indicator or navigation bar is hidden (iOS and Android).
 - **Android layout**: on Android 11+ (API 30+), injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
@@ -185,8 +185,10 @@ hide() => Promise<void>
 Hide the home indicator on iOS and navigation bars on Android.
 
 On iOS, this visually hides the home indicator bar until the user swipes up.
-On Android, this hides the system navigation bars via WindowInsets for an immersive
-full-screen experience. Not implemented on web.
+On Android 11+ (API 30+), this hides the system navigation bars (not the status bar)
+via `WindowInsetsController` with transient swipe-to-show behavior. On Android 8 to 10
+(API 26 to 29), it sets `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` without an immersive flag,
+so user interaction can restore the navigation bar. Not implemented on web.
 
 **Since:** 0.0.1
 

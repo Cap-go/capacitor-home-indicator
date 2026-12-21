@@ -9,8 +9,10 @@ export interface HomeIndicatorPlugin {
    * Hide the home indicator on iOS and navigation bars on Android.
    *
    * On iOS, this visually hides the home indicator bar until the user swipes up.
-   * On Android, this hides the system navigation bars via WindowInsets for an immersive
-   * full-screen experience. Not implemented on web.
+   * On Android 11+ (API 30+), this hides the system navigation bars (not the status bar)
+   * via `WindowInsetsController` with transient swipe-to-show behavior. On Android 8 to 10
+   * (API 26 to 29), it sets `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` without an immersive flag,
+   * so user interaction can restore the navigation bar. Not implemented on web.
    *
    * @returns Promise that resolves when the home indicator is hidden
    * @throws Error if hiding the indicator fails
