@@ -36,7 +36,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Hide**: `hide()` hides the iOS home indicator (`prefersHomeIndicatorAutoHidden`) and Android navigation bars (`WindowInsets`).
 - **Show**: `show()` restores the home indicator on iOS and navigation bars on Android.
 - **State**: `isHidden()` returns whether the indicator or navigation bar is hidden (iOS and Android).
-- **Android layout**: injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
+- **Android layout**: on Android 11+ (API 30+), injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
 - **Platforms**: iOS and Android native implementations; web calls `unimplemented`. Android immersive fullscreen also needs the `MainActivity` and `styles.xml` changes below.
 
 ## Android
@@ -173,8 +173,8 @@ No plugin API was removed: the JavaScript API of v9 is the same as v8.
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
-Capacitor Home Indicator Plugin for controlling the iOS home indicator visibility.
-The home indicator is the horizontal bar at the bottom of iOS devices without a physical home button.
+Capacitor Home Indicator Plugin for controlling home indicator visibility on iOS and navigation bar visibility on Android.
+On iOS, this controls the horizontal home bar at the bottom of devices without a physical home button. On Android, this controls the system navigation bars.
 
 ### hide()
 
@@ -182,13 +182,11 @@ The home indicator is the horizontal bar at the bottom of iOS devices without a 
 hide() => Promise<void>
 ```
 
-Hide the home indicator at the bottom of the screen.
+Hide the home indicator on iOS and navigation bars on Android.
 
-This visually hides the iOS home indicator bar, providing a more immersive
-full-screen experience. Users can still swipe up to access home, but the
-indicator will not be visible until they start the gesture.
-
-iOS only. Has no effect on Android or web.
+On iOS, this visually hides the home indicator bar until the user swipes up.
+On Android, this hides the system navigation bars via WindowInsets for an immersive
+full-screen experience. Not implemented on web.
 
 **Since:** 0.0.1
 
@@ -201,12 +199,10 @@ iOS only. Has no effect on Android or web.
 show() => Promise<void>
 ```
 
-Show the home indicator at the bottom of the screen.
+Show the home indicator on iOS and navigation bars on Android.
 
-This restores the default iOS home indicator visibility, making it
-always visible to the user. This is the default behavior.
-
-iOS only. Has no effect on Android or web.
+Restores the default iOS home indicator visibility and Android system navigation bars.
+Not implemented on web.
 
 **Since:** 0.0.1
 
@@ -219,9 +215,9 @@ iOS only. Has no effect on Android or web.
 isHidden() => Promise<{ hidden: boolean; }>
 ```
 
-Check whether the home indicator is currently hidden.
+Check whether the home indicator (iOS) or navigation bar (Android) is currently hidden.
 
-Returns the current visibility state of the iOS home indicator.
+Returns the current visibility state on iOS and Android.
 
 **Returns:** <code>Promise&lt;{ hidden: boolean; }&gt;</code>
 

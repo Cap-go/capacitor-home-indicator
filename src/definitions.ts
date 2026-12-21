@@ -1,18 +1,16 @@
 /**
- * Capacitor Home Indicator Plugin for controlling the iOS home indicator visibility.
- * The home indicator is the horizontal bar at the bottom of iOS devices without a physical home button.
+ * Capacitor Home Indicator Plugin for controlling home indicator visibility on iOS and navigation bar visibility on Android.
+ * On iOS, this controls the horizontal home bar at the bottom of devices without a physical home button. On Android, this controls the system navigation bars.
  *
  * @since 0.0.1
  */
 export interface HomeIndicatorPlugin {
   /**
-   * Hide the home indicator at the bottom of the screen.
+   * Hide the home indicator on iOS and navigation bars on Android.
    *
-   * This visually hides the iOS home indicator bar, providing a more immersive
-   * full-screen experience. Users can still swipe up to access home, but the
-   * indicator will not be visible until they start the gesture.
-   *
-   * iOS only. Has no effect on Android or web.
+   * On iOS, this visually hides the home indicator bar until the user swipes up.
+   * On Android, this hides the system navigation bars via WindowInsets for an immersive
+   * full-screen experience. Not implemented on web.
    *
    * @returns Promise that resolves when the home indicator is hidden
    * @throws Error if hiding the indicator fails
@@ -25,12 +23,10 @@ export interface HomeIndicatorPlugin {
   hide(): Promise<void>;
 
   /**
-   * Show the home indicator at the bottom of the screen.
+   * Show the home indicator on iOS and navigation bars on Android.
    *
-   * This restores the default iOS home indicator visibility, making it
-   * always visible to the user. This is the default behavior.
-   *
-   * iOS only. Has no effect on Android or web.
+   * Restores the default iOS home indicator visibility and Android system navigation bars.
+   * Not implemented on web.
    *
    * @returns Promise that resolves when the home indicator is shown
    * @throws Error if showing the indicator fails
@@ -43,9 +39,9 @@ export interface HomeIndicatorPlugin {
   show(): Promise<void>;
 
   /**
-   * Check whether the home indicator is currently hidden.
+   * Check whether the home indicator (iOS) or navigation bar (Android) is currently hidden.
    *
-   * Returns the current visibility state of the iOS home indicator.
+   * Returns the current visibility state on iOS and Android.
    *
    * @returns Promise that resolves with an object containing the hidden status
    * @throws Error if checking the status fails
