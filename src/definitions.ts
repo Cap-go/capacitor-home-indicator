@@ -28,7 +28,9 @@ export interface HomeIndicatorPlugin {
    * Show the home indicator on iOS and navigation bars on Android.
    *
    * Restores the default iOS home indicator visibility and Android system navigation bars.
-   * Not implemented on web.
+   * On Android 8 to 10 (API 26 to 29), this clears only the decor view's
+   * `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag, so if another view still requests hiding the
+   * navigation bar, the bar can remain hidden. Not implemented on web.
    *
    * @returns Promise that resolves when the home indicator is shown
    * @throws Error if showing the indicator fails
@@ -44,8 +46,11 @@ export interface HomeIndicatorPlugin {
    * Check whether the home indicator (iOS) or navigation bar (Android) is currently hidden.
    *
    * On iOS, returns the stored `hide()`/`show()` preference set through the plugin rather than
-   * live observed bar visibility after a user swipe. On Android, returns the current navigation
-   * bar visibility state.
+   * live observed bar visibility after a user swipe. On Android 11+ (API 30+), reads navigation
+   * bar visibility from the decor view's root window insets. On Android 8 to 10 (API 26 to 29),
+   * reads only the decor view's requested `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag rather than
+   * combined window visibility, so it can return `{ hidden: false }` if another view hides the
+   * navigation bar while the decor view's flag is clear.
    *
    * @returns Promise that resolves with an object containing the hidden status
    * @throws Error if checking the status fails

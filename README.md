@@ -34,8 +34,8 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 ## Key features
 
 - **Hide**: `hide()` hides the iOS home indicator (`prefersHomeIndicatorAutoHidden`) and Android navigation bars (`WindowInsetsController` on Android 11+ / API 30+, or `SYSTEM_UI_FLAG_HIDE_NAVIGATION` on API 26 to 29 where user interaction can restore the bar).
-- **Show**: `show()` restores the home indicator on iOS and navigation bars on Android.
-- **State**: `isHidden()` returns the stored `hide()`/`show()` request on iOS (not live observed visibility after a user swipe) and the current navigation bar visibility state on Android.
+- **Show**: `show()` restores the home indicator on iOS and navigation bars on Android (on API 26 to 29, clears only the decor view's hide flag, so another view's hide request can still keep the bar hidden).
+- **State**: `isHidden()` returns the stored `hide()`/`show()` request on iOS (not live observed visibility after a user swipe), root window insets navigation bar visibility on Android 11+ (API 30+), and the decor view's requested hide flag on API 26 to 29 (which can report `false` if another view hides the bar).
 - **Android layout**: on Android 11+ (API 30+), injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
 - **Platforms**: iOS and Android native implementations; web calls `unimplemented`. Android immersive fullscreen also needs the `MainActivity` and `styles.xml` changes below.
 
@@ -204,7 +204,9 @@ show() => Promise<void>
 Show the home indicator on iOS and navigation bars on Android.
 
 Restores the default iOS home indicator visibility and Android system navigation bars.
-Not implemented on web.
+On Android 8 to 10 (API 26 to 29), this clears only the decor view's
+`View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag, so if another view still requests hiding the
+navigation bar, the bar can remain hidden. Not implemented on web.
 
 **Since:** 0.0.1
 
@@ -220,8 +222,11 @@ isHidden() => Promise<{ hidden: boolean; }>
 Check whether the home indicator (iOS) or navigation bar (Android) is currently hidden.
 
 On iOS, returns the stored `hide()`/`show()` preference set through the plugin rather than
-live observed bar visibility after a user swipe. On Android, returns the current navigation
-bar visibility state.
+live observed bar visibility after a user swipe. On Android 11+ (API 30+), reads navigation
+bar visibility from the decor view's root window insets. On Android 8 to 10 (API 26 to 29),
+reads only the decor view's requested `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag rather than
+combined window visibility, so it can return `{ hidden: false }` if another view hides the
+navigation bar while the decor view's flag is clear.
 
 **Returns:** <code>Promise&lt;{ hidden: boolean; }&gt;</code>
 
