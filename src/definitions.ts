@@ -12,7 +12,7 @@ export interface HomeIndicatorPlugin {
    * On Android 11+ (API 30+), this hides the system navigation bars (not the status bar)
    * via `WindowInsetsController` with transient swipe-to-show behavior. On Android 8 to 10
    * (API 26 to 29), it sets `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` without an immersive flag,
-   * so user interaction can restore the navigation bar. Not implemented on web.
+   * so user interaction can restore the navigation bar. On web, resolves without effect.
    *
    * @returns Promise that resolves when the home indicator is hidden
    * @throws Error if hiding the indicator fails
@@ -30,7 +30,7 @@ export interface HomeIndicatorPlugin {
    * Restores the default iOS home indicator visibility and Android system navigation bars.
    * On Android 8 to 10 (API 26 to 29), this clears only the decor view's
    * `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag, so if another view still requests hiding the
-   * navigation bar, the bar can remain hidden. Not implemented on web.
+   * navigation bar, the bar can remain hidden. On web, resolves without effect.
    *
    * @returns Promise that resolves when the home indicator is shown
    * @throws Error if showing the indicator fails
@@ -50,7 +50,8 @@ export interface HomeIndicatorPlugin {
    * bar visibility from the decor view's root window insets. On Android 8 to 10 (API 26 to 29),
    * reads only the decor view's requested `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag rather than
    * combined window visibility, so it can return `{ hidden: false }` if another view hides the
-   * navigation bar while the decor view's flag is clear.
+   * navigation bar while the decor view's flag is clear. On web, resolves with the fixed value
+   * `{ hidden: true }` rather than observed visibility.
    *
    * @returns Promise that resolves with an object containing the hidden status
    * @throws Error if checking the status fails

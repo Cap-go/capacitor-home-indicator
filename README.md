@@ -37,7 +37,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Show**: `show()` restores the home indicator on iOS and navigation bars on Android (on API 26 to 29, clears only the decor view's hide flag, so another view's hide request can still keep the bar hidden).
 - **State**: `isHidden()` returns the stored `hide()`/`show()` request on iOS (not live observed visibility after a user swipe), root window insets navigation bar visibility on Android 11+ (API 30+), and the decor view's requested hide flag on API 26 to 29 (which can report `false` if another view hides the bar).
 - **Android layout**: on Android 11+ (API 30+), injects `--safe-area-inset-bottom`, `--safe-area-inset-top`, `--safe-area-inset-left`, and `--safe-area-inset-right` for immersive fullscreen layouts.
-- **Platforms**: iOS and Android native implementations; web calls `unimplemented`. Android immersive fullscreen also needs the `MainActivity` and `styles.xml` changes below.
+- **Platforms**: iOS and Android native implementations. On web, `hide()` and `show()` resolve without effect and `isHidden()` resolves with the fixed value `{ hidden: true }` (they call `this.unimplemented(...)` without throwing). Android immersive fullscreen also needs the `MainActivity` and `styles.xml` changes below.
 
 ## Android
 
@@ -188,7 +188,7 @@ On iOS, this visually hides the home indicator bar until the user swipes up.
 On Android 11+ (API 30+), this hides the system navigation bars (not the status bar)
 via `WindowInsetsController` with transient swipe-to-show behavior. On Android 8 to 10
 (API 26 to 29), it sets `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` without an immersive flag,
-so user interaction can restore the navigation bar. Not implemented on web.
+so user interaction can restore the navigation bar. On web, resolves without effect.
 
 **Since:** 0.0.1
 
@@ -206,7 +206,7 @@ Show the home indicator on iOS and navigation bars on Android.
 Restores the default iOS home indicator visibility and Android system navigation bars.
 On Android 8 to 10 (API 26 to 29), this clears only the decor view's
 `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag, so if another view still requests hiding the
-navigation bar, the bar can remain hidden. Not implemented on web.
+navigation bar, the bar can remain hidden. On web, resolves without effect.
 
 **Since:** 0.0.1
 
@@ -226,7 +226,8 @@ live observed bar visibility after a user swipe. On Android 11+ (API 30+), reads
 bar visibility from the decor view's root window insets. On Android 8 to 10 (API 26 to 29),
 reads only the decor view's requested `View.SYSTEM_UI_FLAG_HIDE_NAVIGATION` flag rather than
 combined window visibility, so it can return `{ hidden: false }` if another view hides the
-navigation bar while the decor view's flag is clear.
+navigation bar while the decor view's flag is clear. On web, resolves with the fixed value
+`{ hidden: true }` rather than observed visibility.
 
 **Returns:** <code>Promise&lt;{ hidden: boolean; }&gt;</code>
 
